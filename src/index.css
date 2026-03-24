@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #11324d;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: #fff9ee;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  :focus-visible {
+    outline: none;
+  }
+}
+
+@layer utilities {
+  .animacao-suave {
+    transition: transform 180ms ease, opacity 180ms ease, background-color 180ms ease;
+  }
+}
+
+body[data-tema='floresta'] {
+  background-color: #f5fff7;
+}
+
+body[data-tema='ceu'] {
+  background-color: #f7f4ff;
+}
+
+body[data-animacoes='desligadas'] *,
+body[data-animacoes='desligadas'] *::before,
+body[data-animacoes='desligadas'] *::after {
+  animation: none !important;
+  scroll-behavior: auto !important;
+  transition: none !important;
+}
